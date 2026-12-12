@@ -17,13 +17,11 @@ struct RootView: View {
 
     var body: some View {
         TabView {
-            Tab("Menu", systemImage: "list.bullet") {
-                MenuView(viewModel: MenuViewModel(service: BundledMenuService()))
-            }
-            Tab("Cart", systemImage: "bag") {
-                CartView()
-            }
-            .badge(cart.itemCount)
+            MenuView(viewModel: MenuViewModel(service: BundledMenuService()))
+                .tabItem { Label("Menu", systemImage: "list.bullet") }
+            CartView()
+                .tabItem { Label("Cart", systemImage: "bag") }
+                .badge(cart.itemCount)
         }
         .tint(.orange)
     }
