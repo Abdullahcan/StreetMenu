@@ -1,0 +1,11 @@
+[
+  { "id": "b1", "name": "Classic Burger", "detail": "Beef patty, cheddar, pickles, house sauce.", "category": "burgers", "priceInCents": 18950, "isAvailable": true },
+  { "id": "b2", "name": "Smoky BBQ Burger", "detail": "Beef patty, smoked cheese, crispy onions, BBQ sauce.", "category": "burgers", "priceInCents": 21900, "isAvailable": true },
+  { "id": "b3", "name": "Crispy Chicken Burger", "detail": "Fried chicken thigh, slaw, spicy mayo.", "category": "burgers", "priceInCents": 17500, "isAvailable": false },
+  { "id": "w1", "name": "Chicken Wrap", "detail": "Grilled chicken, lettuce, tomato, yogurt sauce.", "category": "wraps", "priceInCents": 14900, "isAvailable": true },
+  { "id": "w2", "name": "Falafel Wrap", "detail": "Falafel, hummus, pickled red cabbage.", "category": "wraps", "priceInCents": 13500, "isAvailable": true },
+  { "id": "s1", "name": "Fries", "detail": "Hand-cut, sea salt.", "category": "sides", "priceInCents": 6500, "isAvailable": true },
+  { "id": "s2", "name": "Onion Rings", "detail": "Beer-battered, with dip.", "category": "sides", "priceInCents": 7500, "isAvailable": true },
+  { "id": "d1", "name": "Ayran", "detail": "Fresh, 300 ml.", "category": "drinks", "priceInCents": 3500, "isAvailable": true },
+  { "id": "d2", "name": "Lemonade", "detail": "House-made, 400 ml.", "category": "drinks", "priceInCents": 5500, "isAvailable": true }
+]
