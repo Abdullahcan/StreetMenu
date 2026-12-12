@@ -8,7 +8,6 @@ struct MenuView: View {
             content
                 .navigationTitle("StreetMenu")
                 .searchable(text: $viewModel.searchText, prompt: "Search the menu")
-                .safeAreaInset(edge: .top) { categoryPicker }
                 .task { if viewModel.state == .idle { await viewModel.load() } }
                 .refreshable { await viewModel.load() }
                 .navigationDestination(for: MenuItem.self) { MenuItemDetailView(item: $0) }
@@ -30,10 +29,17 @@ struct MenuView: View {
                 Button("Try again") { Task { await viewModel.load() } }
                     .buttonStyle(.borderedProminent)
             }
-        case .loaded where viewModel.sections.isEmpty:
-            ContentUnavailableView.search(text: viewModel.searchText)
         case .loaded:
             List {
+                Section {
+                    categoryPicker
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                if viewModel.sections.isEmpty {
+                    ContentUnavailableView.search(text: viewModel.searchText)
+                        .listRowBackground(Color.clear)
+                }
                 ForEach(viewModel.sections, id: \.category) { section in
                     Section(section.category.title) {
                         ForEach(section.items) { item in
@@ -61,9 +67,8 @@ struct MenuView: View {
                 }
             }
             .padding(.horizontal)
-            .padding(.vertical, 8)
+            .padding(.vertical, 4)
         }
-        .background(.bar)
     }
 }
 
@@ -75,11 +80,14 @@ private struct CategoryChip: View {
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: symbol)
+            HStack(spacing: 6) {
+                Image(systemName: symbol)
+                Text(title)
+            }
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(isSelected ? Color.orange : Color(.secondarySystemBackground), in: .capsule)
+                .background(isSelected ? Color.orange : Color(.secondarySystemGroupedBackground), in: .capsule)
                 .foregroundStyle(isSelected ? .white : .primary)
         }
         .buttonStyle(.plain)

@@ -7,6 +7,12 @@ A small street-food ordering app built with **SwiftUI**, showing how I structure
 
 > Demo project. Menu data is bundled locally; no real orders are sent.
 
+<p align="center">
+  <img src="docs/menu.png" width="240" alt="Menu screen">
+  <img src="docs/detail.png" width="240" alt="Item detail screen">
+  <img src="docs/cart.png" width="240" alt="Cart screen">
+</p>
+
 ## Features
 - Menu grouped by category, with category chips and live search
 - Item detail screen with add-to-cart and quantity stepper

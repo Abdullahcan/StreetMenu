@@ -47,12 +47,12 @@ struct QuantityStepper: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Button { cart.remove(item) } label: { Image(systemName: "minus") }
+            Button { cart.remove(item) } label: { Image(systemName: "minus").frame(width: 16, height: 16) }
                 .accessibilityLabel("Remove one \(item.name)")
             Text("\(cart.quantity(of: item))")
                 .font(.headline.monospacedDigit())
                 .frame(minWidth: 20)
-            Button { cart.add(item) } label: { Image(systemName: "plus") }
+            Button { cart.add(item) } label: { Image(systemName: "plus").frame(width: 16, height: 16) }
                 .accessibilityLabel("Add one \(item.name)")
                 .disabled(cart.quantity(of: item) >= Cart.maxQuantityPerItem)
         }
