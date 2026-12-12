@@ -14,13 +14,22 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Create simulator
+        id: sim
+        run: |
+          xcrun simctl list runtimes
+          RUNTIME=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last | .identifier')
+          UDID=$(xcrun simctl create "CI iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RUNTIME")
+          echo "Using $RUNTIME -> $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
       - name: Build and test
         run: |
           set -o pipefail
           xcodebuild test \
             -project StreetMenu.xcodeproj \
             -scheme StreetMenu \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO
 
